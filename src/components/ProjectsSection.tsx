@@ -1,0 +1,382 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Star, X, Calendar, Monitor, Smartphone, Play, ArrowRight, LayoutPanelLeft, Globe } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+
+const projects = [
+  {
+    id: 1,
+    title: "ConfirmMe — Enterprise Document Approval & Core HR Platform",
+    type: "WEB",
+    description: "Full-stack enterprise system automating multi-level document approval workflows with HRIS, finance modules, and executive dashboard for corporate environments.",
+    featured: true,
+    tech: ["Laravel 12", "MySQL", "Alpine.js", "Tailwind CSS", "+8"],
+    mockupType: "web",
+    period: "2025-2026",
+    category: "Enterprise Web App",
+    overview: "ConfirmMe is an enterprise-grade document approval and Core HR Platform engineered to streamline corporate governance through a centralized digital ecosystem. As the sole developer, I architected a role-based system supporting 14 distinct user roles — from Staff to President Director — with configurable multi-step approval workflows. The platform features a comprehensive finance module (budgets, purchase orders, invoices, employee loans), an HRIS suite (attendance tracking, leave management, company announcements), and an executive dashboard providing strategic KPIs and analytics. Security features include 2FA OTP verification for executive approvals and QR code-based public document verification. Built on Laravel 12 with MySQL, the system handles complex business logic including dynamic workflow chains, nominal-based approval thresholds, multi-division budget management, and comprehensive audit logging — all deployed as a production-ready, mobile-responsive web application.",
+    fullTech: ["Laravel 12", "MySQL 8", "Alpine.js", "Tailwind CSS", "Spatie Permission", "DomPDF", "QR Code", "Fast-Excel", "Vite 7", "Playwright", "Email SMTP", "SweetAlert2"],
+    linkText: "View Live Site",
+    linkUrl: "https://confirmme.sahrulrdhani.my.id",
+    linkStyle: "dark",
+    linkIcon: <Globe className="w-4 h-4" />,
+    link2Text: "View Source on GitHub",
+    link2Url: "https://github.com/SahrulRD-Smatel/ConfirmMe-Approval",
+    link2Icon: <FaGithub className="w-4 h-4" />,
+    imageCount: 10,
+  },
+
+  {
+    id: 2,
+    title: "Sistem Monitoring Kedisiplinan & Karakter Siswa — SMK Bawang",
+    type: "WEB",
+    description: "Sistem informasi berbasis web untuk manajemen poin kedisiplinan dan karakter siswa sekolah.",
+    featured: false,
+    tech: ["C#", "ASP.NET MVC", "SQL Server", "Bootstrap", "+3"],
+    mockupType: "web",
+    period: "2023-2024",
+    category: "School Management System",
+    overview: "Sistem Monitoring Kedisiplinan Siswa adalah platform berbasis web yang dibangun untuk memodernisasi pemantauan perilaku dan kedisiplinan siswa di lingkungan sekolah. Sistem ini menjembatani komunikasi data antara Guru Bimbingan Konseling (BK), Wali Kelas, dan Siswa melalui satu ekosistem digital yang terpusat. Platform ini memfasilitasi pencatatan poin pelanggaran (tata tertib), pengisian penilaian karakter, evaluasi penilaian diri (self-assessment) oleh siswa, hingga pelaporan kinerja kedisiplinan kelas secara real-time.",
+    fullTech: ["C# .NET Framework", "ASP.NET MVC 5", "Microsoft SQL Server", "Bootstrap 3", "jQuery", "Morris.js", "NPOI Excel"],
+    linkText: "View Source on GitHub",
+    linkUrl: "https://github.com/SahrulRD-Smatel/SMK.BAWANG.UI2",
+    linkStyle: "light",
+    linkIcon: <FaGithub className="w-4 h-4" />,
+    imageCount: 10,
+  },
+];
+
+export default function ProjectsSection() {
+  const [selectedProject, setSelectedProject] = useState<(typeof projects)[0] | null>(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const handleNextSlide = () => {
+    if (selectedProject) {
+      setCurrentSlide((prev) => (prev + 1) % selectedProject.imageCount);
+    }
+  };
+
+  const handlePrevSlide = () => {
+    if (selectedProject) {
+      setCurrentSlide((prev) => (prev - 1 + selectedProject.imageCount) % selectedProject.imageCount);
+    }
+  };
+
+  useEffect(() => {
+    if (selectedProject) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [selectedProject]);
+
+  return (
+    <section
+      id="projects"
+      className="relative min-h-screen py-32 bg-white text-black overflow-hidden"
+    >
+      {/* Subtle Grid Background */}
+      <div
+        className="absolute inset-0 z-0 opacity-[0.03]"
+        style={{
+          backgroundImage: "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
+          backgroundSize: "64px 64px"
+        }}
+      />
+
+      <div className="container mx-auto px-8 relative z-10">
+        <div className="text-center mb-16">
+          <span className="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase mb-4 block">
+            Selected Portfolio
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-2">
+            Featured Projects
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          {projects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, delay: index * 0.2 }}
+              onClick={() => {
+                setSelectedProject(project);
+                setCurrentSlide(0);
+              }}
+              className="group rounded-[2rem] border border-gray-100 bg-white shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col cursor-pointer hover:-translate-y-2"
+            >
+              {/* Image/Mockup Area */}
+              <div className="relative h-64 md:h-80 bg-[#f8f9fa] flex items-center justify-center p-8 overflow-hidden">
+                <div
+                  className="absolute inset-0 opacity-[0.05]"
+                  style={{
+                    backgroundImage: "radial-gradient(#000 1px, transparent 1px)",
+                    backgroundSize: "16px 16px"
+                  }}
+                />
+
+                {project.featured && (
+                  <div className="absolute top-6 left-6 z-20 bg-black text-white text-[10px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 uppercase tracking-wider shadow-md">
+                    <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
+                    Featured
+                  </div>
+                )}
+
+                {project.mockupType === "mobile" ? (
+                  <div className="relative w-[140px] h-[280px] bg-white rounded-[2rem] shadow-2xl border-4 border-gray-900 overflow-hidden transform group-hover:-translate-y-4 transition-transform duration-700 ease-out z-10 translate-y-8">
+                    <img
+                      src={`/projects/project-${project.id}/slide-1.png`}
+                      alt={project.title}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.src = `https://placehold.co/400x800/e2e8f0/64748b?text=Please+add+image`;
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="relative w-full max-w-md aspect-[16/10] bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden transform group-hover:scale-105 transition-transform duration-700 ease-out z-10 flex flex-col">
+                    <div className="h-8 bg-gray-50 border-b border-gray-100 flex items-center px-4 gap-1.5 shrink-0">
+                      <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
+                    </div>
+                    <div className="flex-1 relative overflow-hidden bg-white">
+                      <img
+                        src={`/projects/project-${project.id}/slide-1.png`}
+                        alt={project.title}
+                        className="w-full h-full object-cover object-top"
+                        onError={(e) => {
+                          e.currentTarget.src = `https://placehold.co/800x500/e2e8f0/64748b?text=Please+add+image`;
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Content Area */}
+              <div className="p-8 flex flex-col flex-1">
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <h3 className="text-xl font-bold text-gray-900 leading-tight">
+                    {project.title}
+                  </h3>
+                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest border border-gray-200 px-2 py-1 rounded flex-shrink-0">
+                    {project.type}
+                  </span>
+                </div>
+
+                <p className="text-gray-500 text-sm mb-8 leading-relaxed">
+                  {project.description}
+                </p>
+
+                <div className="mt-auto flex flex-wrap gap-2">
+                  {project.tech.map((t, i) => (
+                    <span
+                      key={i}
+                      className="text-[11px] font-medium text-gray-500 border border-gray-200 bg-gray-50/50 px-2.5 py-1 rounded-md"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8"
+          >
+            <div
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setSelectedProject(null)}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="relative w-full max-w-6xl h-[85vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between px-8 py-5 border-b border-gray-100 shrink-0">
+                <div className="flex items-center gap-4">
+                  <div className="w-8 h-8 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-center">
+                    <LayoutPanelLeft className="w-4 h-4 text-gray-600" />
+                  </div>
+                  <h3 className="font-semibold text-gray-900 text-lg">{selectedProject.title}</h3>
+                </div>
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors border border-gray-200"
+                >
+                  <X className="w-4 h-4 text-gray-400" />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="flex-1 overflow-hidden flex flex-col md:flex-row">
+                {/* Left: Image Area */}
+                <div className="md:w-[65%] bg-[#f8f9fa] p-8 flex flex-col items-center justify-center relative min-h-[400px]">
+
+                  {/* Arrows */}
+                  <button
+                    onClick={handlePrevSlide}
+                    className="absolute left-6 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.05)] border border-gray-100 z-20 hover:bg-gray-50 transition-colors text-gray-400"
+                  >
+                    <span className="sr-only">Previous</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                  </button>
+                  <button
+                    onClick={handleNextSlide}
+                    className="absolute right-6 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.05)] border border-gray-100 z-20 hover:bg-gray-50 transition-colors text-gray-400"
+                  >
+                    <span className="sr-only">Next</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                  </button>
+
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentSlide}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -20 }}
+                      transition={{ duration: 0.3 }}
+                      className="w-full h-full flex items-center justify-center relative z-10"
+                    >
+                      <img
+                        src={`/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png`}
+                        alt={`${selectedProject.title} - Slide ${currentSlide + 1}`}
+                        className={`object-contain drop-shadow-2xl ${selectedProject.mockupType === "mobile"
+                          ? "max-h-[500px]"
+                          : "max-h-[400px] w-full"
+                          }`}
+                        onError={(e) => {
+                          e.currentTarget.src = `https://placehold.co/${selectedProject.mockupType === 'mobile' ? '400x800' : '800x500'}/e2e8f0/64748b?text=Please+add+image+to:%5Cn/public/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png`;
+                        }}
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Dots */}
+                  <div className="absolute bottom-8 flex items-center gap-1.5 z-20">
+                    {[...Array(selectedProject.imageCount)].map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setCurrentSlide(i)}
+                        className={`h-2 rounded-full transition-all ${i === currentSlide ? "bg-black w-4" : "bg-gray-300 w-2 hover:bg-gray-400"}`}
+                        aria-label={`Go to slide ${i + 1}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right: Details */}
+                <div className="md:w-[35%] p-10 flex flex-col overflow-y-auto">
+                  <div className="flex items-center gap-6 text-xs font-medium text-gray-500 mb-10 border-b border-gray-100 pb-5">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-gray-400" />
+                      {selectedProject.period}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {selectedProject.mockupType === "mobile" ? <Smartphone className="w-4 h-4 text-gray-400" /> : <Monitor className="w-4 h-4 text-gray-400" />}
+                      {selectedProject.category}
+                    </div>
+                  </div>
+
+                  <div className="mb-10">
+                    <h4 className="text-[10px] font-semibold tracking-[0.2em] text-gray-400 uppercase mb-4">
+                      Project Overview
+                    </h4>
+                    <div className="relative pr-2">
+                      <div
+                        className="max-h-[160px] overflow-y-auto pr-4"
+                        style={{
+                          scrollbarWidth: "thin",
+                          scrollbarColor: "#d1d5db #f3f4f6"
+                        }}
+                      >
+                        <p className="text-[13px] text-gray-600 leading-[1.8] font-light">
+                          {selectedProject.overview}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mb-10">
+                    <h4 className="text-[10px] font-semibold tracking-[0.2em] text-gray-400 uppercase mb-4">
+                      Tech Architecture
+                    </h4>
+                    <div className="flex flex-wrap gap-2.5">
+                      {selectedProject.fullTech.map((t, i) => (
+                        <span
+                          key={i}
+                          className="text-[11px] font-medium text-gray-600 border border-gray-200 px-3.5 py-1.5 rounded-full"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-auto">
+                    <h4 className="text-[10px] font-semibold tracking-[0.2em] text-gray-400 uppercase mb-4">
+                      Project Links
+                    </h4>
+                    <div className="flex flex-col gap-3">
+                      <a
+                        href={selectedProject.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-medium transition-colors text-sm ${selectedProject.linkStyle === "dark"
+                          ? "bg-black text-white hover:bg-gray-900"
+                          : "bg-white text-black border border-gray-200 hover:bg-gray-50"
+                          }`}
+                      >
+                        {selectedProject.linkIcon}
+                        {selectedProject.linkText}
+                      </a>
+                      {('link2Text' in selectedProject) && selectedProject.link2Text && (
+                        <a
+                          href={(selectedProject as any).link2Url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-medium transition-colors text-sm bg-white text-black border border-gray-200 hover:bg-gray-50"
+                        >
+                          {(selectedProject as any).link2Icon}
+                          {(selectedProject as any).link2Text}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-100 text-[10px] font-bold tracking-widest text-gray-400 uppercase">
+                    <span>Interactive View</span>
+                    <span>Image {currentSlide + 1} of {selectedProject.imageCount}</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
