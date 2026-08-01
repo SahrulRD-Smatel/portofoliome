@@ -40,14 +40,30 @@ jobs:
             ${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }} \
             "whoami"
 
-      - name: Clean public_html
+      - name: Clean old portfolio files
         run: |
           ssh -i ~/.ssh/id_rsa \
             -p ${{ secrets.CPANEL_PORT }} \
             -o StrictHostKeyChecking=no \
-            ${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }} \
-            "find /home/${{ secrets.CPANEL_USER }}/public_html -mindepth 1 -maxdepth 1 ! -name '.well-known' -exec rm -rf {} +"
+            ${{ secrets.CPANEL_USER }}@${{ secrets.CPANEL_HOST }} << 'EOF'
 
+          cd /home/${{ secrets.CPANEL_USER }}/public_html
+
+          rm -rf _next
+          rm -rf _not-found
+          rm -rf projects
+
+          rm -f index.html
+          rm -f 404.html
+
+          rm -f favicon.ico
+          rm -f profile.png
+          rm -f cv-sahrul\ ramadhani.pdf
+
+          rm -f *.svg
+          rm -f *.txt
+
+          EOF
       - name: Upload website
         run: |
           scp -i ~/.ssh/id_rsa \
