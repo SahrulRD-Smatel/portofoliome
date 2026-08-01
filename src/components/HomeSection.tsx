@@ -58,7 +58,12 @@ export default function HomeSection() {
               <Download className="w-4 h-4" />
               Download CV
             </a>
-            <button className="px-6 py-3 rounded-full border border-white/20 text-white font-semibold hover:bg-white/10 transition-colors">
+            <button 
+              onClick={() => {
+                document.querySelector('#contact')?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="px-6 py-3 rounded-full border border-white/20 text-white font-semibold hover:bg-white/10 transition-colors"
+            >
               Contact Me
             </button>
           </div>

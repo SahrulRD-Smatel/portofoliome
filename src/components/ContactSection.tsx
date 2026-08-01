@@ -1,10 +1,51 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, ArrowRight } from "lucide-react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 
 export default function ContactSection() {
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE",
+          ...formData,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setStatus("success");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        
+        // Reset success state after 5 seconds
+        setTimeout(() => {
+          setStatus("idle");
+        }, 5000);
+      } else {
+        setStatus("error");
+        setErrorMessage(result.message || "Something went wrong.");
+      }
+    } catch (error) {
+      setStatus("error");
+      setErrorMessage("An error occurred. Please try again later.");
+    }
+  };
+
   return (
     <section
       id="contact"
@@ -60,7 +101,7 @@ export default function ContactSection() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
                 <label className="text-xs font-bold tracking-widest text-gray-400 uppercase">
@@ -68,6 +109,9 @@ export default function ContactSection() {
                 </label>
                 <input
                   type="text"
+                  required
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Your Name"
                   className="w-full px-5 py-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-gray-300 transition-all placeholder:text-gray-400"
                 />
@@ -78,6 +122,9 @@ export default function ContactSection() {
                 </label>
                 <input
                   type="email"
+                  required
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="name@example.com"
                   className="w-full px-5 py-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-gray-300 transition-all placeholder:text-gray-400"
                 />
@@ -90,6 +137,9 @@ export default function ContactSection() {
               </label>
               <input
                 type="text"
+                required
+                value={formData.subject}
+                onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 placeholder="Project Discussion"
                 className="w-full px-5 py-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-gray-300 transition-all placeholder:text-gray-400"
               />
@@ -101,19 +151,36 @@ export default function ContactSection() {
               </label>
               <textarea
                 rows={5}
+                required
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="Tell me about your project details..."
                 className="w-full px-5 py-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-gray-300 transition-all placeholder:text-gray-400 resize-none"
               />
             </div>
 
-            <div className="mt-2">
+            <div className="mt-2 flex flex-col gap-4">
               <button
                 type="submit"
-                className="flex items-center gap-2 px-8 py-4 rounded-xl bg-black text-white font-medium hover:bg-gray-800 transition-colors"
+                disabled={status === "loading" || status === "success"}
+                className={`flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-white font-medium transition-colors w-full md:w-auto self-start ${
+                  status === "success" ? "bg-green-600" : "bg-black hover:bg-gray-800 disabled:opacity-50"
+                }`}
               >
-                Send Message
-                <ArrowRight className="w-4 h-4 ml-1" />
+                {status === "loading" ? "Sending..." : status === "success" ? "Message Sent!" : "Send Message"}
+                {status !== "loading" && status !== "success" && <ArrowRight className="w-4 h-4 ml-1" />}
               </button>
+              
+              {status === "success" && (
+                <p className="text-sm font-medium text-green-600">
+                  Thank you! Your message has been successfully sent. I will get back to you soon.
+                </p>
+              )}
+              {status === "error" && (
+                <p className="text-sm font-medium text-red-600">
+                  {errorMessage}
+                </p>
+              )}
             </div>
           </form>
         </motion.div>

@@ -92,6 +92,9 @@ export default function Navbar() {
 
       <div className="flex-1 flex justify-end">
         <button
+          onClick={() => {
+            document.querySelector('#contact')?.scrollIntoView({ behavior: "smooth" });
+          }}
           className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
             scrolled
               ? "bg-black text-white hover:bg-gray-800"
