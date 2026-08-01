@@ -46,6 +46,24 @@ const projects = [
     linkIcon: <FaGithub className="w-4 h-4" />,
     imageCount: 10,
   },
+  {
+    id: 3,
+    title: "Sistem Informasi Lembaga Sertifikasi Profesi (LSP) — Jawa Tengah",
+    type: "WEB",
+    description: "Platform berbasis web terintegrasi untuk mengelola administrasi Lembaga Sertifikasi Profesi (LSP) dan SMK di seluruh Jawa Tengah.",
+    featured: false,
+    tech: ["C#", "ASP.NET MVC", "SQL Server", "AdminLTE", "+4"],
+    mockupType: "web",
+    period: "2021-2024",
+    category: "Certification Management System",
+    overview: "Sistem Informasi LSP Jawa Tengah adalah platform berbasis web yang dibangun untuk mengelola administrasi Lembaga Sertifikasi Profesi (LSP) dan Sekolah Menengah Kejuruan (SMK) di provinsi Jawa Tengah. Sistem ini menjembatani pendataan dan pelaporan antara Admin Provinsi, pihak SMK, serta Asesor dalam satu ekosistem yang terintegrasi. Platform ini memfasilitasi pencatatan data asesor, skema sertifikasi, kompetensi keahlian terlisensi, hingga rekapitulasi penerima sertifikat, sehingga memudahkan pemantauan dan pengelolaan sertifikasi profesi di seluruh SMK se-Jawa Tengah.",
+    fullTech: ["C# .NET Framework", "ASP.NET MVC 5", "Microsoft SQL Server", "Bootstrap 4", "AdminLTE", "jQuery", "DataTables", "SweetAlert2"],
+    linkText: "View Source on GitHub",
+    linkUrl: "https://github.com/SahrulRD-Smatel/LSP",
+    linkStyle: "light",
+    linkIcon: <FaGithub className="w-4 h-4" />,
+    imageCount: 1,
+  },
 ];
 
 export default function ProjectsSection() {
