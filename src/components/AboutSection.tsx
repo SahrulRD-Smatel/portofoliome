@@ -25,7 +25,8 @@ export default function AboutSection() {
                 src="/profile.png"
                 alt="Sahrul Ramadhani"
                 fill
-                sizes="(max-width: 768px) 100vw, 400px"
+                sizes="(max-width: 768px) 90vw, 400px"
+                quality={100}
                 className="object-cover object-top"
               />
             </div>
@@ -95,7 +96,12 @@ export default function AboutSection() {
           </div>
 
           <div className="mt-4">
-            <button className="flex items-center gap-2 px-8 py-4 rounded-xl bg-black text-white font-medium hover:bg-gray-800 transition-colors">
+            <button 
+              onClick={() => {
+                document.querySelector('#projects')?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="flex items-center gap-2 px-8 py-4 rounded-xl bg-black text-white font-medium hover:bg-gray-800 transition-colors"
+            >
               View My Work
               <ArrowRight className="w-4 h-4 ml-2" />
             </button>

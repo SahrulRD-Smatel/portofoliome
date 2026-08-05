@@ -77,15 +77,24 @@ export default function HomeSection() {
           className="relative flex justify-center lg:justify-end"
         >
           {/* Image */}
-          <div className="relative w-full max-w-[500px] aspect-[3/4]">
-            <Image
-              src="/profile.png"
-              alt="Sahrul Ramadhani"
-              fill
-              sizes="(max-width: 768px) 100vw, 500px"
-              className="object-cover object-top"
-              priority
-            />
+          <div className="relative w-full max-w-[440px] mx-auto">
+            {/* Animated glow behind the image */}
+            <div className="absolute -inset-4 bg-gradient-to-br from-red-500/20 via-purple-500/10 to-blue-500/20 rounded-[2.5rem] blur-2xl opacity-60 animate-pulse" />
+            
+            {/* Gradient border frame */}
+            <div className="relative rounded-[2rem] p-[3px] bg-gradient-to-br from-white/20 via-white/5 to-white/20">
+              <div className="relative aspect-[3/4] rounded-[calc(2rem-3px)] overflow-hidden bg-gray-900">
+                <Image
+                  src="/profile.png"
+                  alt="Sahrul Ramadhani"
+                  fill
+                  sizes="(max-width: 768px) 90vw, (max-width: 1200px) 50vw, 440px"
+                  quality={100}
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+            </div>
           </div>
 
           {/* Floating Glass Card */}
