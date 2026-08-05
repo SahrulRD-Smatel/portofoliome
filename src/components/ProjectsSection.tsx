@@ -62,7 +62,7 @@ const projects = [
     linkUrl: "https://github.com/SahrulRD-Smatel/LSP",
     linkStyle: "light",
     linkIcon: <FaGithub className="w-4 h-4" />,
-    imageCount: 1,
+    imageCount: 6,
   },
 ];
 
