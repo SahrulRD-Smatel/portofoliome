@@ -25,7 +25,7 @@ const projects = [
     link2Text: "View Source on GitHub",
     link2Url: "https://github.com/SahrulRD-Smatel/ConfirmMe-Approval",
     link2Icon: <FaGithub className="w-4 h-4" />,
-    imageCount: 10,
+    imageCount: 11,
   },
 
   {
