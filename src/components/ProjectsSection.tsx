@@ -151,7 +151,7 @@ export default function ProjectsSection() {
                 {project.mockupType === "mobile" ? (
                   <div className="relative w-[140px] h-[280px] bg-white rounded-[2rem] shadow-2xl border-4 border-gray-900 overflow-hidden transform group-hover:-translate-y-4 transition-transform duration-700 ease-out z-10 translate-y-8">
                     <img
-                      src={`/projects/project-${project.id}/slide-1.png`}
+                      src={`/projects/project-${project.id}/slide-1.png?v=2`}
                       alt={project.title}
                       className="w-full h-full object-cover"
                       onError={(e) => {
@@ -168,7 +168,7 @@ export default function ProjectsSection() {
                     </div>
                     <div className="flex-1 relative overflow-hidden bg-white">
                       <img
-                        src={`/projects/project-${project.id}/slide-1.png`}
+                        src={`/projects/project-${project.id}/slide-1.png?v=2`}
                         alt={project.title}
                         className="w-full h-full object-cover object-top"
                         onError={(e) => {
@@ -278,14 +278,16 @@ export default function ProjectsSection() {
                       className="w-full h-full flex items-center justify-center relative z-10"
                     >
                       <img
-                        src={`/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png`}
+                        src={`/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png?v=2`}
                         alt={`${selectedProject.title} - Slide ${currentSlide + 1}`}
-                        className={`object-contain drop-shadow-2xl ${selectedProject.mockupType === "mobile"
-                          ? "max-h-[500px]"
-                          : "max-h-[400px] w-full"
-                          }`}
+                        className={`object-contain drop-shadow-2xl ${
+                          selectedProject.mockupType === "mobile" || (selectedProject.id === 1 && currentSlide === 10)
+                            ? "max-h-[500px] w-[250px] rounded-3xl border-[6px] border-gray-900 shadow-xl" // Added iPhone-like styling
+                            : "max-h-[400px] w-full rounded-xl"
+                        }`}
                         onError={(e) => {
-                          e.currentTarget.src = `https://placehold.co/${selectedProject.mockupType === 'mobile' ? '400x800' : '800x500'}/e2e8f0/64748b?text=Please+add+image+to:%5Cn/public/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png`;
+                          const isMobileError = selectedProject.mockupType === 'mobile' || (selectedProject.id === 1 && currentSlide === 10);
+                          e.currentTarget.src = `https://placehold.co/${isMobileError ? '400x800' : '800x500'}/e2e8f0/64748b?text=Please+add+image+to:%5Cn/public/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png`;
                         }}
                       />
                     </motion.div>
