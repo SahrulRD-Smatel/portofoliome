@@ -17,21 +17,25 @@ const itemVariants = {
 
 const skillsData = [
   {
-    category: "Back-End Architecture",
-    count: "05",
-    skills: ["C#", "ASP.NET MVC", "ASP.NET Core", "PHP", "Laravel"],
+    category: "Back-End Development",
+    count: "04",
+    skills: ["C#", "ASP.NET Core", "PHP", "Laravel"],
   },
   {
-    category: "Database Systems",
+    category: "Front-End Development",
     count: "05",
-    skills: ["Microsoft SQL Server", "PostgreSQL", "MySQL", "Relational Database", "Database Design"],
-    active: "Microsoft SQL Server",
+    skills: ["React.js", "JavaScript", "TypeScript", "Tailwind CSS", "Alpine.js"],
   },
   {
-    category: "Front-End & API",
-    count: "05",
-    skills: ["React", "JavaScript", "TypeScript", "RESTful API", "API Development"],
+    category: "Database & Cloud",
+    count: "04",
+    skills: ["MSSQL Server", "MySQL", "Microsoft Azure", "Docker"],
   },
+  {
+    category: "Tools & Infrastructure",
+    count: "06",
+    skills: ["Git & GitHub", "Postman", "Linux", "cPanel & Plesk", "Nginx", "WordPress"],
+  }
 ];
 
 export default function SkillsSection() {

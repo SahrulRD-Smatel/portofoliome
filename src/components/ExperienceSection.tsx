@@ -2,12 +2,26 @@
 
 import { motion } from "framer-motion";
 
-const experiences = [
+export const experiences = [
   {
     id: 1,
-    role: "WordPress Developer & Designer",
+    role: "Intern – Department IT Support",
+    company: "PT. Info Solusindo Data Utama",
+    period: "Mar 2025 - Jun 2025",
+    description: "Engineered an enterprise-grade document approval and HRIS platform using Laravel 12, MySQL, and Tailwind CSS.",
+    achievements: [
+      "Built secure Role-Based Access Control (RBAC) supporting 14 user roles using Spatie Laravel Permission.",
+      "Developed configurable multi-level approval workflows with approval chains and audit logging.",
+      "Implemented Finance modules (Budget, PO, Invoice, Loans) and HR Core modules (Attendance, Leave).",
+      "Implemented QR Code verification, PDF generation, and Excel import/export.",
+      "Deployed and maintained the application on cPanel hosting."
+    ]
+  },
+  {
+    id: 2,
+    role: "Freelance – Wordpress Developer & Designer",
     company: "Freelance",
-    period: "Jan 2024 - 1 mo",
+    period: "Jan 2024",
     description: "Developed the corporate profile website for a national energy company with responsive design, optimised functionality, and WordPress-based CMS implementation, jawasatupower.com",
     achievements: [
       "WordPress implementation",
@@ -15,26 +29,26 @@ const experiences = [
     ]
   },
   {
-    id: 2,
-    role: ".NET Developer",
-    company: "Lembaga Sertifikat Profesi (LSP P1) · Freelance",
+    id: 3,
+    role: "Freelance – .Net Developer (Support & Maintenance)",
+    company: "Lembaga Sertifikat Profesi (LSP P1)",
     period: "Jan 2023 - Jul 2023",
     description: "Assisted in the development and maintenance of a web-based certification platform using ASP.NET MVC and Razor Pages.",
     achievements: [
-      "Worked with Microsoft SQL Server to manage and query relational data, including stored procedures and database design.",
-      "Contributed to UI enhancements using Razor view engine for better user experience and maintainability.",
-      "Performed regular server maintenance, including deployment, troubleshooting, and monitoring of hosted web applications.",
-      "Collaborated with the IT team to ensure system reliability and resolve bugs or user-reported issues in a timely manner."
+      "Worked with Microsoft SQL Server to manage and query relational data, including stored procedures.",
+      "Contributed to UI enhancements using Razor view engine for better user experience.",
+      "Performed regular server maintenance, deployment, troubleshooting, and monitoring.",
+      "Collaborated with the IT team to ensure system reliability and resolve bugs."
     ]
   },
   {
-    id: 3,
-    role: "Frontend Web Developer Intern",
-    company: "Braincode Solution · Internship",
+    id: 4,
+    role: "Intern – Junior Frontend Web Developer",
+    company: "PT. Braincode Solution",
     period: "Dec 2020 - Mar 2021",
     description: "Supported the development of dynamic web applications using AngularJS.",
     achievements: [
-      "Collaborated with the development team using GitLab for version control and project management.",
+      "Collaborated with the development team using GitLab for version control.",
       "Contributed to fixing UI bugs and improving user interface responsiveness.",
       "Gitlab and AngularJS integration"
     ]

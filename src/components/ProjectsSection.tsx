@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Star, X, Calendar, Monitor, Smartphone, Play, ArrowRight, LayoutPanelLeft, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
-const projects = [
+export const projects = [
   {
     id: 1,
     title: "ConfirmMe — Enterprise Document Approval & Core HR Platform",
@@ -14,7 +14,7 @@ const projects = [
     featured: true,
     tech: ["Laravel 12", "MySQL", "Alpine.js", "Tailwind CSS", "+8"],
     mockupType: "web",
-    period: "2025-2026",
+    period: "2025",
     category: "Enterprise Web App",
     overview: "ConfirmMe is an enterprise-grade document approval and Core HR Platform engineered to streamline corporate governance through a centralized digital ecosystem. As the sole developer, I architected a role-based system supporting 14 distinct user roles — from Staff to President Director — with configurable multi-step approval workflows. The platform features a comprehensive finance module (budgets, purchase orders, invoices, employee loans), an HRIS suite (attendance tracking, leave management, company announcements), and an executive dashboard providing strategic KPIs and analytics. Security features include 2FA OTP verification for executive approvals and QR code-based public document verification. Built on Laravel 12 with MySQL, the system handles complex business logic including dynamic workflow chains, nominal-based approval thresholds, multi-division budget management, and comprehensive audit logging — all deployed as a production-ready, mobile-responsive web application.",
     fullTech: ["Laravel 12", "MySQL 8", "Alpine.js", "Tailwind CSS", "Spatie Permission", "DomPDF", "QR Code", "Fast-Excel", "Vite 7", "Playwright", "Email SMTP", "SweetAlert2"],
@@ -54,7 +54,7 @@ const projects = [
     featured: false,
     tech: ["C#", "ASP.NET MVC", "SQL Server", "AdminLTE", "+4"],
     mockupType: "web",
-    period: "2021-2024",
+    period: "2023",
     category: "Certification Management System",
     overview: "Sistem Informasi LSP Jawa Tengah adalah platform berbasis web yang dibangun untuk mengelola administrasi Lembaga Sertifikasi Profesi (LSP) dan Sekolah Menengah Kejuruan (SMK) di provinsi Jawa Tengah. Sistem ini menjembatani pendataan dan pelaporan antara Admin Provinsi, pihak SMK, serta Asesor dalam satu ekosistem yang terintegrasi. Platform ini memfasilitasi pencatatan data asesor, skema sertifikasi, kompetensi keahlian terlisensi, hingga rekapitulasi penerima sertifikat, sehingga memudahkan pemantauan dan pengelolaan sertifikasi profesi di seluruh SMK se-Jawa Tengah.",
     fullTech: ["C# .NET Framework", "ASP.NET MVC 5", "Microsoft SQL Server", "Bootstrap 4", "AdminLTE", "jQuery", "DataTables", "SweetAlert2"],
@@ -280,11 +280,10 @@ export default function ProjectsSection() {
                       <img
                         src={`/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png?v=2`}
                         alt={`${selectedProject.title} - Slide ${currentSlide + 1}`}
-                        className={`object-contain drop-shadow-2xl ${
-                          selectedProject.mockupType === "mobile" || (selectedProject.id === 1 && currentSlide === 10)
-                            ? "max-h-[500px] w-[250px] rounded-3xl border-[6px] border-gray-900 shadow-xl" // Added iPhone-like styling
-                            : "max-h-[400px] w-full rounded-xl"
-                        }`}
+                        className={`object-contain drop-shadow-2xl ${selectedProject.mockupType === "mobile" || (selectedProject.id === 1 && currentSlide === 10)
+                          ? "max-h-[500px] w-[250px] rounded-3xl border-[6px] border-gray-900 shadow-xl" // Added iPhone-like styling
+                          : "max-h-[400px] w-full rounded-xl"
+                          }`}
                         onError={(e) => {
                           const isMobileError = selectedProject.mockupType === 'mobile' || (selectedProject.id === 1 && currentSlide === 10);
                           e.currentTarget.src = `https://placehold.co/${isMobileError ? '400x800' : '800x500'}/e2e8f0/64748b?text=Please+add+image+to:%5Cn/public/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png`;

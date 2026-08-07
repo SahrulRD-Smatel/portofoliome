@@ -41,7 +41,7 @@ export default function AboutSection() {
                   3.44 GPA
                 </span>
                 <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
-                  Informatics Grad
+                  Informatics Student
                 </span>
               </div>
             </div>
@@ -70,7 +70,7 @@ export default function AboutSection() {
 
           <div className="flex flex-col gap-6 text-base text-gray-600 leading-relaxed font-light">
             <p>
-              I am an <strong className="font-semibold text-black">Informatics Engineering graduate from Universitas Pamulang</strong> (graduating with a <strong className="font-semibold text-black">3.44 GPA</strong>). Hello! I am a Software Developer with a strong focus on Back-End architecture and automated workflow systems.
+              I am an <strong className="font-semibold text-black">Informatics Engineering student at Universitas Pamulang</strong> (Current GPA <strong className="font-semibold text-black">3.44</strong>). Hello! I am a Software Developer with a strong focus on Back-End architecture and automated workflow systems.
             </p>
             <p>
               While I am capable of handling Full-Stack tasks, my true expertise lies in building <strong className="font-semibold text-black">secure APIs, high-performance server-side logic, and robust database structures</strong>. My front-end work focuses on component logic and API integration rather than UI/UX design from scratch.
@@ -83,10 +83,10 @@ export default function AboutSection() {
           {/* Skills Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
             {[
-              "Back-End (.NET Core, PHP Laravel, Microservices)",
-              "Databases (SQL Server, PostgreSQL, MySQL)",
+              "Back-End (.NET Core, Laravel)",
+              "Databases (SQL Server, MySQL)",
               "RESTful API Development & Architecture",
-              "Front-End Integration (React.js, TSX, JS)",
+              "Front-End Integration (React.js, Tailwind CSS)",
             ].map((skill, index) => (
               <div key={index} className="flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-black flex-shrink-0" />

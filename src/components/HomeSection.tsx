@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eye, Download, X } from "lucide-react";
+import { projects } from "./ProjectsSection";
+import { experiences } from "./ExperienceSection";
 
 export default function HomeSection() {
   const [isCVOpen, setIsCVOpen] = useState(false);
@@ -123,13 +125,13 @@ export default function HomeSection() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-white/5 rounded-2xl p-4 text-center border border-white/5">
-                <p className="text-xl font-bold text-white mb-1">14</p>
+                <p className="text-xl font-bold text-white mb-1">{projects.length}</p>
                 <p className="text-[10px] font-bold tracking-widest text-[#a1a1aa] uppercase">
                   Projects
                 </p>
               </div>
               <div className="bg-white/5 rounded-2xl p-4 text-center border border-white/5">
-                <p className="text-xl font-bold text-white mb-1">2</p>
+                <p className="text-xl font-bold text-white mb-1">{experiences.length}</p>
                 <p className="text-[10px] font-bold tracking-widest text-[#a1a1aa] uppercase">
                   Companies
                 </p>
