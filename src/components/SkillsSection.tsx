@@ -17,24 +17,20 @@ const itemVariants = {
 
 const skillsData = [
   {
-    category: "Back-End Development",
-    count: "04",
-    skills: ["C#", "ASP.NET Core", "PHP", "Laravel"],
+    category: "Back-End Architecture",
+    skills: ["C#", "ASP.NET MVC", "ASP.NET Core", "PHP", "Laravel"],
   },
   {
     category: "Front-End Development",
-    count: "05",
-    skills: ["React.js", "JavaScript", "TypeScript", "Tailwind CSS", "Alpine.js"],
+    skills: ["React.js", "JavaScript", "TypeScript", "Tailwind CSS", "Alpine.js", "Vite"],
   },
   {
     category: "Database & Cloud",
-    count: "04",
-    skills: ["MSSQL Server", "MySQL", "Microsoft Azure", "Docker"],
+    skills: ["MSSQL Server", "MySQL", "PostgreSQL", "Microsoft Azure", "Docker"],
   },
   {
     category: "Tools & Infrastructure",
-    count: "06",
-    skills: ["Git & GitHub", "Postman", "Linux", "cPanel & Plesk", "Nginx", "WordPress"],
+    skills: ["Git & GitHub", "Postman", "Linux (Ubuntu)", "cPanel & Plesk", "Nginx", "WordPress", "REST APIs"],
   }
 ];
 
@@ -84,11 +80,11 @@ export default function SkillsSection() {
                   {group.category}
                 </h3>
                 <span className="text-xs font-mono text-gray-500 tracking-widest">
-                  [ {group.count} ]
+                  [ {group.skills.length.toString().padStart(2, '0')} ]
                 </span>
               </div>
-              
-              <motion.div 
+
+              <motion.div
                 variants={containerVariants}
                 initial="hidden"
                 whileInView="show"
