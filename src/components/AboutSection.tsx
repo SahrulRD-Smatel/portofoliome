@@ -61,32 +61,32 @@ export default function AboutSection() {
               About Me
             </span>
             <h2 className="text-3xl md:text-4xl font-bold leading-[1.1] tracking-tight text-[#111]">
-              Building High-Performance Applications Through{" "}
+              Crafting Modern & Scalable Web Applications Through{" "}
               <span className="underline decoration-2 underline-offset-8">
-                Back-End Architecture
+                Full-Stack Development
               </span>
             </h2>
           </div>
 
           <div className="flex flex-col gap-6 text-base text-gray-600 leading-relaxed font-light">
             <p>
-              I am an <strong className="font-semibold text-black">Informatics Engineering student at Universitas Pamulang</strong> (Current GPA <strong className="font-semibold text-black">3.44</strong>). Hello! I am a Software Developer with a strong focus on Back-End architecture and automated workflow systems.
+              Hello! I am an <strong className="font-semibold text-black">Informatics Engineering student at Universitas Pamulang</strong> (Current GPA <strong className="font-semibold text-black">3.44</strong>). I am a passionate Junior Full Stack Developer with a strong foundation in both server-side architecture and modern front-end interfaces.
             </p>
             <p>
-              While I am capable of handling Full-Stack tasks, my true expertise lies in building <strong className="font-semibold text-black">secure APIs, high-performance server-side logic, and robust database structures</strong>. My front-end work focuses on component logic and API integration rather than UI/UX design from scratch.
+              I thrive on bridging the gap between back-end data systems and user-facing experiences. My technical focus lies in building <strong className="font-semibold text-black">secure APIs, robust databases with .NET & Laravel</strong>, and crafting <strong className="font-semibold text-black">interactive UIs with React.js</strong>. I am constantly learning and adapting to new technologies to build complete, scalable solutions.
             </p>
             <p>
-              I write clean, maintainable, and well-documented code that aligns with your business goals. Let's connect to discuss how we can turn your requirements into a scalable digital solution!
+              I take pride in writing clean, maintainable code and I am highly eager to bring my skills to real-world projects. Let's connect to discuss how we can turn your ideas into a scalable digital reality!
             </p>
           </div>
 
           {/* Skills Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
             {[
-              "Back-End (.NET Core, Laravel)",
-              "Databases (SQL Server, MySQL)",
-              "RESTful API Development & Architecture",
-              "Front-End Integration (React.js, Tailwind CSS)",
+              "Back-End Architecture (.NET, Laravel)",
+              "Modern Front-End (React.js, Tailwind CSS)",
+              "Database Management (SQL Server, MySQL)",
+              "RESTful API Development & Integration",
             ].map((skill, index) => (
               <div key={index} className="flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-black flex-shrink-0" />

@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eye, Download, X } from "lucide-react";
-import { projects } from "./ProjectsSection";
-import { experiences } from "./ExperienceSection";
 
 export default function HomeSection() {
   const [isCVOpen, setIsCVOpen] = useState(false);
@@ -15,8 +12,8 @@ export default function HomeSection() {
       id="home"
       className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-black text-white"
     >
-      <div className="container mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
-        {/* Left Column: Text Content */}
+      <div className="container mx-auto px-8 flex items-center justify-center lg:justify-start">
+        {/* Text Content */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
@@ -26,7 +23,7 @@ export default function HomeSection() {
           {/* Badge */}
           <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium tracking-wide">
             <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-pulse" />
-            Backend Developer
+            Junior Full Stack Developer
           </div>
 
           {/* Heading */}
@@ -37,9 +34,9 @@ export default function HomeSection() {
 
           {/* Description */}
           <p className="text-base md:text-lg text-[#a1a1aa] max-w-lg leading-relaxed">
-            Specializing in{" "}
+            Building full-stack web applications with{" "}
             <span className="text-white font-medium">
-              .NET Core & Laravel (React.js Capable).
+              .NET, Laravel, and React.js.
             </span>
           </p>
 
@@ -71,75 +68,7 @@ export default function HomeSection() {
           </div>
         </motion.div>
 
-        {/* Right Column: Image and Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-          className="relative flex justify-center lg:justify-end"
-        >
-          {/* Image */}
-          <div className="relative w-full max-w-[440px] mx-auto">
-            {/* Animated glow behind the image */}
-            <div className="absolute -inset-4 bg-gradient-to-br from-red-500/20 via-purple-500/10 to-blue-500/20 rounded-[2.5rem] blur-2xl opacity-60 animate-pulse" />
-            
-            {/* Gradient border frame */}
-            <div className="relative rounded-[2rem] p-[3px] bg-gradient-to-br from-white/20 via-white/5 to-white/20">
-              <div className="relative aspect-[3/4] rounded-[calc(2rem-3px)] overflow-hidden bg-gray-900">
-                <Image
-                  src="/profile.png"
-                  alt="Sahrul Ramadhani"
-                  fill
-                  sizes="(max-width: 768px) 90vw, (max-width: 1200px) 50vw, 440px"
-                  quality={100}
-                  className="object-cover object-top"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
 
-          {/* Floating Glass Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.6 }}
-            className="absolute bottom-12 right-0 left-0 lg:left-auto lg:-left-12 lg:right-12"
-          >
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="glass-dark p-8 rounded-3xl overflow-hidden shadow-2xl"
-            >
-              {/* Soft pink glow behind the card content */}
-              <div className="absolute inset-0 bg-gradient-to-r from-red-500/20 to-pink-500/20 blur-3xl -z-10" />
-
-            <div className="text-center mb-6">
-              <p className="text-xs font-bold tracking-widest text-[#a1a1aa] mb-2 uppercase">
-                Software Developer
-              </p>
-              <h3 className="text-2xl font-bold text-white">
-                1 Year Experience
-              </h3>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 rounded-2xl p-4 text-center border border-white/5">
-                <p className="text-xl font-bold text-white mb-1">{projects.length}</p>
-                <p className="text-[10px] font-bold tracking-widest text-[#a1a1aa] uppercase">
-                  Projects
-                </p>
-              </div>
-              <div className="bg-white/5 rounded-2xl p-4 text-center border border-white/5">
-                <p className="text-xl font-bold text-white mb-1">{experiences.length}</p>
-                <p className="text-[10px] font-bold tracking-widest text-[#a1a1aa] uppercase">
-                  Companies
-                </p>
-              </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </motion.div>
       </div>
 
       {/* Scroll Indicator */}
