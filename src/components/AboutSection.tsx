@@ -22,7 +22,7 @@ export default function AboutSection() {
           <div className="relative w-full max-w-[400px] aspect-[4/5] bg-white rounded-[2rem] border border-gray-200 shadow-sm p-4">
             <div className="relative w-full h-full rounded-[1.5rem] overflow-hidden bg-gray-100">
               <Image
-                src="/profile.png"
+                src="/profile.jpg"
                 alt="Sahrul Ramadhani"
                 fill
                 sizes="(max-width: 768px) 90vw, 400px"
@@ -96,7 +96,7 @@ export default function AboutSection() {
           </div>
 
           <div className="mt-4">
-            <button 
+            <button
               onClick={() => {
                 document.querySelector('#projects')?.scrollIntoView({ behavior: "smooth" });
               }}
