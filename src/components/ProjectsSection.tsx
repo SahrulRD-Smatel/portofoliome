@@ -26,6 +26,7 @@ export const projects = [
     link2Url: "https://github.com/SahrulRD-Smatel/ConfirmMe-Approval",
     link2Icon: <FaGithub className="w-4 h-4" />,
     imageCount: 11,
+    tabCategory: "professional",
   },
 
   {
@@ -45,6 +46,7 @@ export const projects = [
     linkStyle: "light",
     linkIcon: <FaGithub className="w-4 h-4" />,
     imageCount: 10,
+    tabCategory: "professional",
   },
   {
     id: 3,
@@ -63,12 +65,218 @@ export const projects = [
     linkStyle: "light",
     linkIcon: <FaGithub className="w-4 h-4" />,
     imageCount: 6,
+    tabCategory: "professional",
   },
+  {
+    id: 4,
+    title: "Love Couple Tracker",
+    type: "WEB",
+    description: "Project main-main untuk melacak milestone hubungan dan memori bersama.",
+    featured: false,
+    tech: ["React", "Tailwind CSS", "Framer Motion"],
+    mockupType: "web",
+    period: "2024",
+    category: "Fun Project",
+    overview: "Ini adalah project main-main (fun project) yang dibuat untuk bereksperimen dengan React state dan animasi sederhana menggunakan Framer Motion.",
+    fullTech: ["React", "Tailwind CSS", "Framer Motion", "Vite"],
+    linkText: "View Source on GitHub",
+    linkUrl: "#",
+    linkStyle: "light",
+    linkIcon: <FaGithub className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "fun",
+  },
+  {
+    id: 5,
+    title: "Technical Support Fundamentals",
+    type: "CERT",
+    description: "Google Career Certificates",
+    featured: false,
+    tech: ["IT Support", "Troubleshooting"],
+    mockupType: "web",
+    period: "May 2025",
+    category: "Certification",
+    overview: "Credential ID: 4c4b513109261ad533a81b74c4a661d4\nIssuer: Google Career Certificates via Coursera. Covered foundational IT support skills, networking, and customer service.",
+    fullTech: ["Technical Support", "Networking", "Computer Hardware", "Customer Service"],
+    linkText: "View Credential",
+    linkUrl: "https://www.coursera.org/account/accomplishments/verify/4c4b513109261ad533a81b74c4a661d4",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "certificate",
+  },
+  {
+    id: 6,
+    title: "Certificate of Completion in React",
+    type: "CERT",
+    description: "Meta",
+    featured: false,
+    tech: ["React.js", "Frontend"],
+    mockupType: "web",
+    period: "May 2025",
+    category: "Certification",
+    overview: "Credential ID: 3ef4af4615c822bc392b4f5194059774\nIssuer: Meta. Comprehensive course on building interactive user interfaces using React.",
+    fullTech: ["React.js", "JavaScript", "Frontend Development", "Web Components"],
+    linkText: "View Credential",
+    linkUrl: "#",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "certificate",
+  },
+  {
+    id: 7,
+    title: "English for Career Development",
+    type: "CERT",
+    description: "University of Pennsylvania",
+    featured: false,
+    tech: ["English", "Professional"],
+    mockupType: "web",
+    period: "May 2025",
+    category: "Certification",
+    overview: "Credential ID: 37f7458fcb253bddf6409cbed5ed86f3\nIssuer: University of Pennsylvania - Coursera. Focused on advancing professional English communication skills for the global job market.",
+    fullTech: ["English", "Communication", "Career Development", "Networking"],
+    linkText: "View Credential",
+    linkUrl: "https://www.coursera.org/account/accomplishments/verify/37f7458fcb253bddf6409cbed5ed86f3",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "certificate",
+  },
+  {
+    id: 8,
+    title: "Intermediate Kubernetes Operators",
+    type: "CERT",
+    description: "IBM",
+    featured: false,
+    tech: ["Kubernetes", "DevOps"],
+    mockupType: "web",
+    period: "May 2025",
+    category: "Certification",
+    overview: "Credential ID: 6750584e7dae4e0988578ba39766e547\nIssuer: IBM. Advanced concepts for building and managing Kubernetes Operators.",
+    fullTech: ["Kubernetes", "Docker", "DevOps", "IBM Cloud", "Containerization"],
+    linkText: "View Credential",
+    linkUrl: "#",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "certificate",
+  },
+  {
+    id: 9,
+    title: "Data Science 101 Certificate",
+    type: "CERT",
+    description: "Cognitive Class",
+    featured: false,
+    tech: ["Data Science", "Python"],
+    mockupType: "web",
+    period: "May 2024",
+    category: "Certification",
+    overview: "Credential ID: df3bf9bdd004400d9d9ae1dbf27b57dd\nIssuer: Cognitive Class. Foundational data science concepts, methodology, and tools.",
+    fullTech: ["Data Science", "Python", "Machine Learning Basics", "Data Analysis"],
+    linkText: "View Credential",
+    linkUrl: "#",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "certificate",
+  },
+  {
+    id: 10,
+    title: "Oracle Database Foundations",
+    type: "CERT",
+    description: "Oracle",
+    featured: false,
+    tech: ["Oracle", "Database"],
+    mockupType: "web",
+    period: "Jun 2022",
+    category: "Certification",
+    overview: "Issuer: Oracle. Covered foundational concepts of relational databases, data modeling, and SQL.",
+    fullTech: ["Oracle DB", "SQL", "Database Design", "RDBMS"],
+    linkText: "View Credential",
+    linkUrl: "#",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "certificate",
+  },
+  {
+    id: 11,
+    title: "ChatGPT + Excel",
+    type: "CERT",
+    description: "Vanderbilt University",
+    featured: false,
+    tech: ["ChatGPT", "Excel"],
+    mockupType: "web",
+    period: "May 2025",
+    category: "Certification",
+    overview: "Issuer: Vanderbilt University. Master Data, Make Decisions, Tell Stories by combining Generative AI with Microsoft Excel.",
+    fullTech: ["ChatGPT", "Microsoft Excel", "Prompt Engineering", "Data Analysis"],
+    linkText: "View Credential",
+    linkUrl: "#",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "certificate",
+  },
+  {
+    id: 12,
+    title: "Hardware and Network Troubleshooting",
+    type: "CERT",
+    description: "IBM",
+    featured: false,
+    tech: ["Hardware", "Networking"],
+    mockupType: "web",
+    period: "May 2025",
+    category: "Certification",
+    overview: "Credential ID: 4231d48de2c0a1a7ba7765aae1bcf364\nIssuer: IBM. Practical skills in diagnosing and resolving hardware and network infrastructure issues.",
+    fullTech: ["Computer Hardware", "Network Troubleshooting", "IT Support", "Infrastructure"],
+    linkText: "View Credential",
+    linkUrl: "#",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "certificate",
+  },
+  {
+    id: 13,
+    title: "Practice Exams for CompTIA A+",
+    type: "CERT",
+    description: "IBM",
+    featured: false,
+    tech: ["CompTIA A+", "IT Support"],
+    mockupType: "web",
+    period: "May 2025",
+    category: "Certification",
+    overview: "Issuer: IBM. Comprehensive preparation for the CompTIA A+ certification covering hardware, networking, and security.",
+    fullTech: ["CompTIA A+", "Hardware", "Networking", "Security", "OS Troubleshooting"],
+    linkText: "View Credential",
+    linkUrl: "#",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    tabCategory: "certificate",
+  }
 ];
 
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[0] | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [activeTab, setActiveTab] = useState("professional");
+
+  const tabs = [
+    { id: "professional", label: "Professional Projects" },
+    { id: "fun", label: "Side Projects" },
+    { id: "certificate", label: "Certifications" },
+  ];
+
+  const filteredProjects = projects
+    .filter(p => p.tabCategory === activeTab)
+    .sort((a, b) => {
+      const yearA = parseInt(a.period.match(/\d{4}$/)?.[0] || "0", 10);
+      const yearB = parseInt(b.period.match(/\d{4}$/)?.[0] || "0", 10);
+      return yearB - yearA;
+    });
 
   const handleNextSlide = () => {
     if (selectedProject) {
@@ -108,17 +316,34 @@ export default function ProjectsSection() {
       />
 
       <div className="container mx-auto px-8 relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <span className="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase mb-4 block">
             Selected Portfolio
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-2">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-10">
             Featured Projects
           </h2>
+          
+          {/* Tabs */}
+          <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-4">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                  activeTab === tab.id
+                    ? "bg-black text-white shadow-lg"
+                    : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 30 }}
@@ -208,6 +433,12 @@ export default function ProjectsSection() {
               </div>
             </motion.div>
           ))}
+
+          {filteredProjects.length === 0 && (
+            <div className="col-span-full text-center py-16 text-gray-500">
+              No projects found for this category yet.
+            </div>
+          )}
         </div>
       </div>
 
