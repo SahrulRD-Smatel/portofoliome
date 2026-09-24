@@ -4,19 +4,26 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eye, Download, X } from "lucide-react";
 
+import RobotCanvas from "@/components/RobotCanvas";
+
 export default function HomeSection() {
   const [isCVOpen, setIsCVOpen] = useState(false);
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-black text-white"
+      className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-black text-white"
     >
-      <div className="container mx-auto px-8 flex items-center justify-center lg:justify-start">
+      {/* 3D Robot Background */}
+      <div className="absolute inset-0 z-0 flex items-center justify-center">
+        <RobotCanvas />
+      </div>
+
+      <div className="container mx-auto px-8 relative z-10 pointer-events-none flex flex-col justify-center min-h-[80vh]">
         {/* Text Content */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 50, x: -50 }}
+          animate={{ opacity: 1, y: 0, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="flex flex-col items-start gap-6"
         >
@@ -41,34 +48,32 @@ export default function HomeSection() {
           </p>
 
           {/* Buttons */}
-          <div className="flex flex-wrap items-center gap-4 mt-4">
-            <button 
+          <div className="flex flex-wrap items-center gap-4 mt-8 pointer-events-auto">
+            <button
               onClick={() => setIsCVOpen(true)}
               className="flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors"
             >
               <Eye className="w-4 h-4" />
               View CV
             </button>
-            <a 
-              href="/cv-sahrul ramadhani.pdf" 
+            <a
+              href="/cv-sahrul ramadhani.pdf"
               download
-              className="flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 text-white font-semibold hover:bg-white/20 transition-colors"
+              className="flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 text-white font-semibold hover:bg-white/20 transition-colors backdrop-blur-sm border border-white/10"
             >
               <Download className="w-4 h-4" />
               Download CV
             </a>
-            <button 
+            <button
               onClick={() => {
                 document.querySelector('#contact')?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="px-6 py-3 rounded-full border border-white/20 text-white font-semibold hover:bg-white/10 transition-colors"
+              className="px-6 py-3 rounded-full border border-white/20 text-white font-semibold hover:bg-white/10 transition-colors backdrop-blur-sm"
             >
               Contact Me
             </button>
           </div>
         </motion.div>
-
-
       </div>
 
       {/* Scroll Indicator */}
@@ -82,10 +87,10 @@ export default function HomeSection() {
           Scroll
         </span>
         <div className="w-[1px] h-12 bg-white/10 relative overflow-hidden">
-          <motion.div 
-            animate={{ y: [-24, 48] }} 
+          <motion.div
+            animate={{ y: [-24, 48] }}
             transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
-            className="absolute top-0 w-full h-1/2 bg-gradient-to-b from-transparent via-white to-transparent" 
+            className="absolute top-0 w-full h-1/2 bg-gradient-to-b from-transparent via-white to-transparent"
           />
         </div>
       </motion.div>
@@ -117,11 +122,11 @@ export default function HomeSection() {
                 </div>
               </div>
               <div className="flex-1 bg-[#222] p-4 sm:p-8 overflow-y-auto flex justify-center">
-                 <iframe 
-                   src="/cv-sahrul ramadhani.pdf" 
-                   className="w-full max-w-4xl h-full bg-white rounded shadow-lg border-0" 
-                   title="CV Sahrul Ramadhani"
-                 />
+                <iframe
+                  src="/cv-sahrul ramadhani.pdf"
+                  className="w-full max-w-4xl h-full bg-white rounded shadow-lg border-0"
+                  title="CV Sahrul Ramadhani"
+                />
               </div>
             </motion.div>
           </motion.div>
