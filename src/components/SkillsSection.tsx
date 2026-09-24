@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SkillRobotCanvas from "./SkillRobotCanvas";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -40,7 +41,12 @@ export default function SkillsSection() {
       id="skills"
       className="relative min-h-screen py-32 bg-black text-white overflow-hidden"
     >
-      <div className="container mx-auto px-8 grid lg:grid-cols-2 gap-16">
+      {/* 3D Robot Background (Visible primarily on Desktop right side) */}
+      <div className="absolute inset-y-0 right-0 w-full lg:w-1/2 z-0 opacity-40 mix-blend-screen pointer-events-auto flex items-center justify-center">
+        <SkillRobotCanvas />
+      </div>
+
+      <div className="container mx-auto px-8 grid lg:grid-cols-2 gap-16 relative z-10 pointer-events-none">
         {/* Left Column */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -57,12 +63,12 @@ export default function SkillsSection() {
             Capabilities.
           </h2>
           <p className="text-gray-400 max-w-sm leading-relaxed font-light">
-            A curated selection of programming languages, mobile frameworks, and backend architectures I leverage to engineer high-performance digital products.
+            A curated selection of programming languages, web frameworks, and backend architectures I leverage to engineer high-performance digital products.
           </p>
         </motion.div>
 
         {/* Right Column */}
-        <div className="flex flex-col gap-12">
+        <div className="flex flex-col gap-12 pointer-events-auto">
           {skillsData.map((group, index) => (
             <motion.div
               key={group.category}

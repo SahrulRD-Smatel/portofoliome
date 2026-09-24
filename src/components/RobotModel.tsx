@@ -37,17 +37,17 @@ export default function RobotModel() {
   // Animation logic
   useFrame((state) => {
     if (groupRef.current) {
-      // Gentle floating and bobbing
-      groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 1.5) * 0.1;
-      // Gentle breathing scale
-      const scale = 1 + Math.sin(state.clock.elapsedTime * 2) * 0.02;
+      // Gentle floating and bobbing (Base position Y = -1)
+      groupRef.current.position.y = -1 + Math.sin(state.clock.elapsedTime * 1.5) * 0.1;
+      // Gentle breathing scale (Base scale = 0.7)
+      const scale = 0.7 + Math.sin(state.clock.elapsedTime * 2) * 0.015;
       groupRef.current.scale.set(scale, scale, scale);
     }
   });
 
   return (
     <Float speed={2} rotationIntensity={0.2} floatIntensity={1}>
-      <group ref={groupRef} position={[0, -1, 0]} scale={[1.5, 1.5, 1.5]}>
+      <group ref={groupRef} position={[0, -1, 0]} scale={[0.7, 0.7, 0.7]}>
         {scene ? (
           <primitive object={scene} />
         ) : (
