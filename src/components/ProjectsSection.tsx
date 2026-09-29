@@ -84,6 +84,7 @@ export const projects = [
     linkStyle: "light",
     linkIcon: <FaGithub className="w-4 h-4" />,
     imageCount: 1,
+    folder: "side-projects/love-tracker",
     tabCategory: "fun",
   },
   {
@@ -96,13 +97,16 @@ export const projects = [
     mockupType: "web",
     period: "May 2025",
     category: "Certification",
-    overview: "Credential ID: 4c4b513109261ad533a81b74c4a661d4\nIssuer: Google Career Certificates via Coursera. Covered foundational IT support skills, networking, and customer service.",
+    credentialId: "4c4b513109261ad533a81b74c4a661d4",
+    overview: "Issuer: Google Career Certificates via Coursera. Covered foundational IT support skills, networking, and customer service.",
     fullTech: ["Technical Support", "Networking", "Computer Hardware", "Customer Service"],
     linkText: "View Credential",
-    linkUrl: "https://www.coursera.org/account/accomplishments/verify/4c4b513109261ad533a81b74c4a661d4",
+    linkUrl: "https://coursera.org/share/4c4b513109261ad533a81b74c4a661d4",
     linkStyle: "light",
     linkIcon: <Globe className="w-4 h-4" />,
     imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/google",
     tabCategory: "certificate",
   },
   {
@@ -115,13 +119,16 @@ export const projects = [
     mockupType: "web",
     period: "May 2025",
     category: "Certification",
-    overview: "Credential ID: 3ef4af4615c822bc392b4f5194059774\nIssuer: Meta. Comprehensive course on building interactive user interfaces using React.",
+    credentialId: "3ef4af4615c822bc392b4f5194059774",
+    overview: "Issuer: Meta. Comprehensive course on building interactive user interfaces using React.",
     fullTech: ["React.js", "JavaScript", "Frontend Development", "Web Components"],
     linkText: "View Credential",
-    linkUrl: "#",
+    linkUrl: "https://coursera.org/share/3ef4af4615c822bc392b4f5194059774",
     linkStyle: "light",
     linkIcon: <Globe className="w-4 h-4" />,
     imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/react",
     tabCategory: "certificate",
   },
   {
@@ -134,13 +141,16 @@ export const projects = [
     mockupType: "web",
     period: "May 2025",
     category: "Certification",
-    overview: "Credential ID: 37f7458fcb253bddf6409cbed5ed86f3\nIssuer: University of Pennsylvania - Coursera. Focused on advancing professional English communication skills for the global job market.",
+    credentialId: "37f7458fcb253bddf6409cbed5ed86f3",
+    overview: "Issuer: University of Pennsylvania - Coursera. Focused on advancing professional English communication skills for the global job market.",
     fullTech: ["English", "Communication", "Career Development", "Networking"],
     linkText: "View Credential",
-    linkUrl: "https://www.coursera.org/account/accomplishments/verify/37f7458fcb253bddf6409cbed5ed86f3",
+    linkUrl: "https://coursera.org/share/37f7458fcb253bddf6409cbed5ed86f3",
     linkStyle: "light",
     linkIcon: <Globe className="w-4 h-4" />,
     imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/english",
     tabCategory: "certificate",
   },
   {
@@ -153,13 +163,16 @@ export const projects = [
     mockupType: "web",
     period: "May 2025",
     category: "Certification",
-    overview: "Credential ID: 6750584e7dae4e0988578ba39766e547\nIssuer: IBM. Advanced concepts for building and managing Kubernetes Operators.",
+    credentialId: "6750584e7dae4e0988578ba39766e547",
+    overview: "Issuer: IBM. Advanced concepts for building and managing Kubernetes Operators.",
     fullTech: ["Kubernetes", "Docker", "DevOps", "IBM Cloud", "Containerization"],
     linkText: "View Credential",
-    linkUrl: "#",
+    linkUrl: "https://www.credly.com/badges/58238217-2b4f-4a82-80bc-b197c541b53b",
     linkStyle: "light",
     linkIcon: <Globe className="w-4 h-4" />,
     imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/kubernetes",
     tabCategory: "certificate",
   },
   {
@@ -172,13 +185,16 @@ export const projects = [
     mockupType: "web",
     period: "May 2024",
     category: "Certification",
-    overview: "Credential ID: df3bf9bdd004400d9d9ae1dbf27b57dd\nIssuer: Cognitive Class. Foundational data science concepts, methodology, and tools.",
+    credentialId: "df3bf9bdd004400d9d9ae1dbf27b57dd",
+    overview: "Issuer: Cognitive Class. Foundational data science concepts, methodology, and tools.",
     fullTech: ["Data Science", "Python", "Machine Learning Basics", "Data Analysis"],
     linkText: "View Credential",
-    linkUrl: "#",
+    linkUrl: "https://courses.cognitiveclass.ai/certificates/df3bf9bdd004400d9d9ae1dbf27b57dd",
     linkStyle: "light",
     linkIcon: <Globe className="w-4 h-4" />,
     imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/data-science",
     tabCategory: "certificate",
   },
   {
@@ -198,6 +214,8 @@ export const projects = [
     linkStyle: "light",
     linkIcon: <Globe className="w-4 h-4" />,
     imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/oracle",
     tabCategory: "certificate",
   },
   {
@@ -210,13 +228,16 @@ export const projects = [
     mockupType: "web",
     period: "May 2025",
     category: "Certification",
+    credentialId: "e4a2518cdd57bab5596baddb4c0c2378",
     overview: "Issuer: Vanderbilt University. Master Data, Make Decisions, Tell Stories by combining Generative AI with Microsoft Excel.",
     fullTech: ["ChatGPT", "Microsoft Excel", "Prompt Engineering", "Data Analysis"],
     linkText: "View Credential",
-    linkUrl: "#",
+    linkUrl: "https://coursera.org/share/e4a2518cdd57bab5596baddb4c0c2378",
     linkStyle: "light",
     linkIcon: <Globe className="w-4 h-4" />,
     imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/chatgpt",
     tabCategory: "certificate",
   },
   {
@@ -229,13 +250,16 @@ export const projects = [
     mockupType: "web",
     period: "May 2025",
     category: "Certification",
-    overview: "Credential ID: 4231d48de2c0a1a7ba7765aae1bcf364\nIssuer: IBM. Practical skills in diagnosing and resolving hardware and network infrastructure issues.",
+    credentialId: "4231d48de2c0a1a7ba7765aae1bcf364",
+    overview: "Issuer: IBM. Practical skills in diagnosing and resolving hardware and network infrastructure issues.",
     fullTech: ["Computer Hardware", "Network Troubleshooting", "IT Support", "Infrastructure"],
     linkText: "View Credential",
-    linkUrl: "#",
+    linkUrl: "https://coursera.org/share/4231d48de2c0a1a7ba7765aae1bcf364",
     linkStyle: "light",
     linkIcon: <Globe className="w-4 h-4" />,
     imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/hardware",
     tabCategory: "certificate",
   },
   {
@@ -248,13 +272,58 @@ export const projects = [
     mockupType: "web",
     period: "May 2025",
     category: "Certification",
+    credentialId: "9903626e7fd8f908f59c196067b25615",
     overview: "Issuer: IBM. Comprehensive preparation for the CompTIA A+ certification covering hardware, networking, and security.",
     fullTech: ["CompTIA A+", "Hardware", "Networking", "Security", "OS Troubleshooting"],
+    linkText: "View Credential",
+    linkUrl: "https://coursera.org/share/9903626e7fd8f908f59c196067b25615",
+    linkStyle: "light",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/comptia",
+    tabCategory: "certificate",
+  },
+  {
+    id: 14,
+    title: "Enterprise Design Thinking",
+    type: "CERT",
+    description: "IBM",
+    featured: false,
+    tech: ["Design Thinking", "UI/UX"],
+    mockupType: "web",
+    period: "May 2025",
+    category: "Certification",
+    overview: "Issuer: IBM. Focused on user-centered design, prototyping, and solving complex problems with Enterprise Design Thinking.",
+    fullTech: ["Design Thinking", "UI/UX", "Problem Solving", "Prototyping"],
     linkText: "View Credential",
     linkUrl: "#",
     linkStyle: "light",
     linkIcon: <Globe className="w-4 h-4" />,
     imageCount: 1,
+    imageExt: "jpg",
+    folder: "certificates/ibm-design",
+    tabCategory: "certificate",
+  },
+  {
+    id: 15,
+    title: "Sertifikasi Kompetensi BNSP",
+    type: "CERT",
+    description: "Badan Nasional Sertifikasi Profesi (BNSP)",
+    featured: true,
+    tech: ["Web Development", "BNSP"],
+    mockupType: "web",
+    period: "2024",
+    category: "Certification",
+    overview: "Sertifikat kompetensi dari Badan Nasional Sertifikasi Profesi (BNSP) yang memvalidasi keahlian di bidang pengembangan web. (Terdiri dari 2 halaman, klik untuk melihat halaman kedua).",
+    fullTech: ["Web Development", "Professional Certification", "BNSP"],
+    linkText: "View Detail",
+    linkUrl: "#",
+    linkStyle: "dark",
+    linkIcon: <Globe className="w-4 h-4" />,
+    imageCount: 2,
+    imageExt: "jpg",
+    folder: "certificates/bnsp",
     tabCategory: "certificate",
   }
 ];
@@ -280,6 +349,11 @@ export default function ProjectsSection() {
   const filteredProjects = projects
     .filter(p => p.tabCategory === activeTab)
     .sort((a, b) => {
+      // Prioritaskan yang 'featured' agar tampil di awal
+      if (a.featured && !b.featured) return -1;
+      if (!a.featured && b.featured) return 1;
+
+      // Jika status featured sama, urutkan berdasarkan tahun terbaru
       const yearA = parseInt(a.period.match(/\d{4}$/)?.[0] || "0", 10);
       const yearB = parseInt(b.period.match(/\d{4}$/)?.[0] || "0", 10);
       return yearB - yearA;
@@ -336,21 +410,24 @@ export default function ProjectsSection() {
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-10">
             Featured Projects
           </h2>
-          
+
           {/* Tabs */}
           <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-4">
             {tabs.map((tab) => (
-              <button
+              <motion.button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                className={`relative px-6 py-2.5 rounded-full text-sm font-medium cursor-pointer select-none transition-colors duration-300 ${
                   activeTab === tab.id
                     ? "bg-black text-white shadow-lg"
-                    : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                    : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-gray-400"
                 }`}
               >
                 {tab.label}
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
@@ -389,7 +466,7 @@ export default function ProjectsSection() {
                 {project.mockupType === "mobile" ? (
                   <div className="relative w-[140px] h-[280px] bg-white rounded-[2rem] shadow-2xl border-4 border-gray-900 overflow-hidden transform group-hover:-translate-y-4 transition-transform duration-700 ease-out z-10 translate-y-8">
                     <img
-                      src={`/projects/project-${project.id}/slide-1.png?v=2`}
+                      src={`/${(project as any).folder || `projects/project-${project.id}`}/slide-1.${(project as any).imageExt || 'png'}?v=2`}
                       alt={project.title}
                       className="w-full h-full object-cover"
                       onError={(e) => {
@@ -406,7 +483,7 @@ export default function ProjectsSection() {
                     </div>
                     <div className="flex-1 relative overflow-hidden bg-white">
                       <img
-                        src={`/projects/project-${project.id}/slide-1.png?v=2`}
+                        src={`/${(project as any).folder || `projects/project-${project.id}`}/slide-1.${(project as any).imageExt || 'png'}?v=2`}
                         alt={project.title}
                         className="w-full h-full object-cover object-top"
                         onError={(e) => {
@@ -469,9 +546,8 @@ export default function ProjectsSection() {
                 <button
                   key={i}
                   onClick={() => setCurrentPage(i + 1)}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${
-                    currentPage === i + 1 ? "bg-black text-white" : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
-                  }`}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${currentPage === i + 1 ? "bg-black text-white" : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
+                    }`}
                 >
                   {i + 1}
                 </button>
@@ -555,7 +631,7 @@ export default function ProjectsSection() {
                       className="w-full h-full flex items-center justify-center relative z-10"
                     >
                       <img
-                        src={`/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png?v=2`}
+                        src={`/${(selectedProject as any).folder || `projects/project-${selectedProject.id}`}/slide-${currentSlide + 1}.${(selectedProject as any).imageExt || 'png'}?v=2`}
                         alt={`${selectedProject.title} - Slide ${currentSlide + 1}`}
                         className={`object-contain drop-shadow-2xl ${selectedProject.mockupType === "mobile" || (selectedProject.id === 1 && currentSlide === 10)
                           ? "max-h-[500px] w-[250px] rounded-3xl border-[6px] border-gray-900 shadow-xl" // Added iPhone-like styling
@@ -563,7 +639,7 @@ export default function ProjectsSection() {
                           }`}
                         onError={(e) => {
                           const isMobileError = selectedProject.mockupType === 'mobile' || (selectedProject.id === 1 && currentSlide === 10);
-                          e.currentTarget.src = `https://placehold.co/${isMobileError ? '400x800' : '800x500'}/e2e8f0/64748b?text=Please+add+image+to:%5Cn/public/projects/project-${selectedProject.id}/slide-${currentSlide + 1}.png`;
+                          e.currentTarget.src = `https://placehold.co/${isMobileError ? '400x800' : '800x500'}/e2e8f0/64748b?text=Please+add+image+to:%5Cn/public/${(selectedProject as any).folder || `projects/project-${selectedProject.id}`}/slide-${currentSlide + 1}.${(selectedProject as any).imageExt || 'png'}`;
                         }}
                       />
                     </motion.div>
@@ -584,15 +660,23 @@ export default function ProjectsSection() {
 
                 {/* Right: Details */}
                 <div className="md:w-[35%] p-10 flex flex-col overflow-y-auto">
-                  <div className="flex items-center gap-6 text-xs font-medium text-gray-500 mb-10 border-b border-gray-100 pb-5">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-gray-400" />
-                      {selectedProject.period}
+                  <div className="flex flex-col gap-3 text-xs font-medium text-gray-500 mb-10 border-b border-gray-100 pb-5">
+                    <div className="flex items-center gap-6">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-gray-400" />
+                        {selectedProject.period}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {selectedProject.mockupType === "mobile" ? <Smartphone className="w-4 h-4 text-gray-400" /> : <Monitor className="w-4 h-4 text-gray-400" />}
+                        {selectedProject.category}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      {selectedProject.mockupType === "mobile" ? <Smartphone className="w-4 h-4 text-gray-400" /> : <Monitor className="w-4 h-4 text-gray-400" />}
-                      {selectedProject.category}
-                    </div>
+                    {(selectedProject as any).credentialId && (
+                      <div className="flex items-start gap-2 text-gray-600 bg-gray-50 p-2 rounded-md border border-gray-100">
+                        <span className="font-semibold shrink-0">Credential ID:</span>
+                        <span className="break-all font-mono text-[11px]">{(selectedProject as any).credentialId}</span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="mb-10">
