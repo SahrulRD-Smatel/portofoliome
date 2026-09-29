@@ -8,13 +8,18 @@ import { Suspense } from "react";
 export default function RobotCanvas() {
   return (
     <div className="w-full h-full min-h-screen cursor-grab active:cursor-grabbing">
-      <Canvas camera={{ position: [0, 0, 7], fov: 45 }}>
+      <Canvas
+        camera={{ position: [0, 0, 7], fov: 45 }}
+        dpr={[1, 1.5]}
+        performance={{ min: 0.5 }}
+        gl={{ antialias: false, powerPreference: "high-performance" }}
+      >
         <color attach="background" args={["#000000"]} />
         <ambientLight intensity={1} />
         <directionalLight position={[10, 10, 10]} intensity={2} />
         
-        {/* Adds the space/stars background effect seen in the screenshot */}
-        <Stars radius={100} depth={50} count={3000} factor={4} saturation={0} fade speed={0.3} />
+        {/* Reduced star count for better performance */}
+        <Stars radius={100} depth={50} count={1500} factor={4} saturation={0} fade speed={0.3} />
 
         <Suspense fallback={null}>
           <Environment preset="city" />
