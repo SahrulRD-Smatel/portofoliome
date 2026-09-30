@@ -4,11 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 
-// Lazy load the 3D canvas — only on desktop
-const SkillRobotCanvas = dynamic(() => import("./SkillRobotCanvas"), {
-  ssr: false,
-  loading: () => null,
-});
+// Removed SkillRobotCanvas for performance
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -57,12 +53,7 @@ export default function SkillsSection() {
       id="skills"
       className="relative min-h-screen py-16 sm:py-24 lg:py-32 bg-black text-white overflow-hidden"
     >
-      {/* 3D Robot Background — only on desktop */}
-      {!isMobile && (
-        <div className="absolute inset-y-0 right-0 w-1/2 z-0 opacity-40 mix-blend-screen pointer-events-auto flex items-center justify-center">
-          <SkillRobotCanvas />
-        </div>
-      )}
+      {/* 3D Robot Background removed for performance */}
 
       {/* Mobile: subtle background pattern */}
       {isMobile && (

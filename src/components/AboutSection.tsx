@@ -26,7 +26,7 @@ export default function AboutSection() {
                 alt="Sahrul Ramadhani"
                 fill
                 sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 400px"
-                quality={85}
+                quality={75}
                 className="object-cover object-top"
                 loading="lazy"
               />

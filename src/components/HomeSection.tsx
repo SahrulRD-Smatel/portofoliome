@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { Eye, Download, X } from "lucide-react";
 import dynamic from "next/dynamic";
 
@@ -14,6 +15,8 @@ const RobotCanvas = dynamic(() => import("@/components/RobotCanvas"), {
 export default function HomeSection() {
   const [isCVOpen, setIsCVOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { margin: "200px 0px 200px 0px" }); // Keep rendered a bit before/after scrolling
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 1024);
@@ -24,14 +27,20 @@ export default function HomeSection() {
 
   return (
     <section
+      ref={containerRef}
       id="home"
       className="relative min-h-screen flex items-center pt-16 lg:pt-20 overflow-hidden bg-black text-white"
     >
-      {/* 3D Robot Background — only rendered on desktop for performance */}
+      {/* 3D Robot Background — always mounted to prevent WebGL context recreation pop-in. R3F handles off-screen optimization natively. */}
       {!isMobile && (
-        <div className="absolute inset-0 z-0 flex items-center justify-center">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 }}
+          className="absolute inset-0 z-0 flex items-center justify-center"
+        >
           <RobotCanvas />
-        </div>
+        </motion.div>
       )}
 
       {/* Mobile: lightweight animated background instead of 3D */}
