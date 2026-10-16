@@ -22,7 +22,7 @@ export default function AboutSection() {
           <div className="relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[400px] aspect-[4/5] bg-white rounded-[1.5rem] sm:rounded-[2rem] border border-gray-200 shadow-sm p-3 sm:p-4">
             <div className="relative w-full h-full rounded-[1rem] sm:rounded-[1.5rem] overflow-hidden bg-gray-100">
               <Image
-                src="/profile.jpg"
+                src="/profile.webp?v=3"
                 alt="Sahrul Ramadhani"
                 fill
                 sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 400px"

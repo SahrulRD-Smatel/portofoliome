@@ -30,7 +30,7 @@ const skillsData = [
   },
   {
     category: "Database & Cloud",
-    skills: ["MSSQL Server", "MySQL", "PostgreSQL", "Microsoft Azure", "Docker"],
+    skills: ["MSSQL Server", "MySQL", "PostgreSQL", "Microsoft Azure", "Docker", "Kubernetes"],
   },
   {
     category: "Tools & Infrastructure",

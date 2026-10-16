@@ -19,7 +19,7 @@ export default function RobotCanvas() {
         <directionalLight position={[10, 10, 10]} intensity={2} />
 
         {/* Reduced star count for better performance */}
-        <Stars radius={100} depth={50} count={2000} factor={4} saturation={0} fade speed={0.2} />
+        <Stars radius={100} depth={50} count={1200} factor={4} saturation={0} fade speed={0.2} />
 
         <Suspense fallback={null}>
           <Environment preset="city" />
