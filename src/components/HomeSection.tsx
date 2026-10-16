@@ -7,6 +7,8 @@ import { Eye, Download, X } from "lucide-react";
 import dynamic from "next/dynamic";
 
 // Lazy load the cinematic 3D canvas — only on desktop
+import Typewriter from "@/components/Typewriter";
+
 const CinematicCanvas = dynamic(() => import("@/components/CinematicCanvas"), {
   ssr: false,
   loading: () => null,
@@ -104,6 +106,15 @@ export default function HomeSection() {
               Ramadhani
             </span>
           </h1>
+
+          {/* Typewriter roles — the "alive" centerpiece */}
+          <div className="text-base sm:text-lg md:text-xl font-medium tracking-wide text-cyan-300/90 h-7 sm:h-8">
+            <span className="text-[#a1a1aa] font-normal">I&apos;m a </span>
+            <Typewriter
+              words={["Full-Stack Developer", "Cloud Engineer", "Web Developer"]}
+              className="font-semibold"
+            />
+          </div>
 
           {/* Description */}
           <p className="text-sm sm:text-base md:text-lg text-[#a1a1aa] max-w-lg leading-relaxed">

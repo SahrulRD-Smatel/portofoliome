@@ -5,6 +5,7 @@ import ExperienceSection from "../components/ExperienceSection";
 import ProjectsSection from "../components/ProjectsSection";
 import SkillsSection from "../components/SkillsSection";
 import ContactSection from "../components/ContactSection";
+import CursorGlow from "../components/CursorGlow";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <ProjectsSection />
       <SkillsSection />
       <ContactSection />
+      <CursorGlow />
     </main>
   );
 }
