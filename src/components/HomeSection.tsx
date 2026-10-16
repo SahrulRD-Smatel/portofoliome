@@ -6,8 +6,8 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 import { Eye, Download, X } from "lucide-react";
 import dynamic from "next/dynamic";
 
-// Lazy load the 3D canvas — only on desktop
-const RobotCanvas = dynamic(() => import("@/components/RobotCanvas"), {
+// Lazy load the cinematic 3D canvas — only on desktop
+const CinematicCanvas = dynamic(() => import("@/components/CinematicCanvas"), {
   ssr: false,
   loading: () => null,
 });
@@ -31,7 +31,7 @@ export default function HomeSection() {
       id="home"
       className="relative min-h-screen flex items-center pt-16 lg:pt-20 overflow-hidden bg-black text-white"
     >
-      {/* 3D Robot Background — always mounted to prevent WebGL context recreation pop-in. R3F handles off-screen optimization natively. */}
+      {/* Cinematic 3D Background — always mounted to prevent WebGL context recreation pop-in. R3F handles off-screen optimization natively. */}
       {!isMobile && (
         <motion.div 
           initial={{ opacity: 0 }}
@@ -39,9 +39,17 @@ export default function HomeSection() {
           transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 }}
           className="absolute inset-0 z-0 flex items-center justify-center"
         >
-          <RobotCanvas />
+          <CinematicCanvas />
         </motion.div>
       )}
+
+      {/* Cinematic vignette + readability gradients */}
+      <div className="absolute inset-0 z-[1] pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.55)_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/80 to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-full lg:w-3/4 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
+      </div>
 
       {/* Mobile: lightweight animated background instead of 3D */}
       {isMobile && (
@@ -54,7 +62,7 @@ export default function HomeSection() {
               opacity: [0.05, 0.1, 0.05],
             }}
             transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
-            className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full bg-white/5 blur-3xl"
+            className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl"
           />
           <motion.div
             animate={{
@@ -62,7 +70,7 @@ export default function HomeSection() {
               opacity: [0.03, 0.08, 0.03],
             }}
             transition={{ repeat: Infinity, duration: 10, ease: "easeInOut", delay: 2 }}
-            className="absolute bottom-1/3 left-1/4 w-48 h-48 rounded-full bg-white/5 blur-3xl"
+            className="absolute bottom-1/3 left-1/4 w-48 h-48 rounded-full bg-violet-600/10 blur-3xl"
           />
           {/* Dot grid pattern for visual interest */}
           <div
@@ -85,22 +93,25 @@ export default function HomeSection() {
         >
           {/* Badge */}
           <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/5 border border-white/10 text-[10px] sm:text-xs font-medium tracking-wide">
-            <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-pulse" />
-            Junior Full Stack Developer
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_2px_rgba(34,211,238,0.8)]" />
+            Full-Stack Developer · Cloud
           </div>
 
           {/* Heading */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
             Sahrul <br />
-            <span className="text-[#a1a1aa]">Ramadhani</span>
+            <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-violet-400 bg-clip-text text-transparent">
+              Ramadhani
+            </span>
           </h1>
 
           {/* Description */}
           <p className="text-sm sm:text-base md:text-lg text-[#a1a1aa] max-w-lg leading-relaxed">
             Building full-stack web applications with{" "}
             <span className="text-white font-medium">
-              .NET, Laravel, and React.js.
-            </span>
+              .NET, Laravel, and React.js
+            </span>{" "}
+            — shipped on cloud infrastructure.
           </p>
 
           {/* Buttons */}
