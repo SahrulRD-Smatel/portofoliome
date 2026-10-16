@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import { Star, X, Calendar, Monitor, Smartphone, ArrowRight, LayoutPanelLeft, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
@@ -328,6 +329,10 @@ export const projects = [
   }
 ];
 
+// WebP-optimized slide URL (v3 cache-bust). All PNG/JPG sources converted to WebP.
+const slideSrc = (project: any, n: number): string =>
+  `/${project.folder || `projects/project-${project.id}`}/slide-${n}.webp?v=3`;
+
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[0] | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -464,10 +469,12 @@ export default function ProjectsSection() {
 
                 {project.mockupType === "mobile" ? (
                   <div className="relative w-[100px] sm:w-[120px] md:w-[140px] h-[200px] sm:h-[240px] md:h-[280px] bg-white rounded-[1.5rem] sm:rounded-[2rem] shadow-2xl border-4 border-gray-900 overflow-hidden transform group-hover:-translate-y-4 transition-transform duration-700 ease-out z-10 translate-y-8">
-                    <img
-                      src={`/${(project as any).folder || `projects/project-${project.id}`}/slide-1.${(project as any).imageExt || 'png'}?v=2`}
+                    <Image
+                      src={slideSrc(project, 1)}
                       alt={project.title}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                      className="object-cover"
                       loading="lazy"
                       onError={(e) => {
                         e.currentTarget.src = `https://placehold.co/400x800/e2e8f0/64748b?text=Please+add+image`;
@@ -482,10 +489,12 @@ export default function ProjectsSection() {
                       <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-green-400" />
                     </div>
                     <div className="flex-1 relative overflow-hidden bg-white">
-                      <img
-                        src={`/${(project as any).folder || `projects/project-${project.id}`}/slide-1.${(project as any).imageExt || 'png'}?v=2`}
+                      <Image
+                        src={slideSrc(project, 1)}
                         alt={project.title}
-                        className="w-full h-full object-cover object-top"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-top"
                         loading="lazy"
                         onError={(e) => {
                           e.currentTarget.src = `https://placehold.co/800x500/e2e8f0/64748b?text=Please+add+image`;
@@ -631,19 +640,25 @@ export default function ProjectsSection() {
                       transition={{ duration: 0.3 }}
                       className="w-full h-full flex items-center justify-center relative z-10"
                     >
-                      <img
-                        src={`/${(selectedProject as any).folder || `projects/project-${selectedProject.id}`}/slide-${currentSlide + 1}.${(selectedProject as any).imageExt || 'png'}?v=2`}
-                        alt={`${selectedProject.title} - Slide ${currentSlide + 1}`}
-                        className={`object-contain drop-shadow-2xl ${selectedProject.mockupType === "mobile" || (selectedProject.id === 1 && currentSlide === 10)
-                          ? "max-h-[250px] sm:max-h-[350px] md:max-h-[500px] w-[150px] sm:w-[200px] md:w-[250px] rounded-2xl sm:rounded-3xl border-4 sm:border-[6px] border-gray-900 shadow-xl"
-                          : "max-h-[200px] sm:max-h-[300px] md:max-h-[400px] w-full rounded-lg sm:rounded-xl"
+                      <div
+                        className={`relative ${selectedProject.mockupType === "mobile" || (selectedProject.id === 1 && currentSlide === 10)
+                          ? "h-[250px] sm:h-[350px] md:h-[500px] w-[150px] sm:w-[200px] md:w-[250px] rounded-2xl sm:rounded-3xl border-4 sm:border-[6px] border-gray-900 shadow-xl overflow-hidden"
+                          : "h-[200px] sm:h-[300px] md:h-[400px] w-full rounded-lg sm:rounded-xl overflow-hidden"
                           }`}
-                        loading="lazy"
-                        onError={(e) => {
-                          const isMobileError = selectedProject.mockupType === 'mobile' || (selectedProject.id === 1 && currentSlide === 10);
-                          e.currentTarget.src = `https://placehold.co/${isMobileError ? '400x800' : '800x500'}/e2e8f0/64748b?text=Please+add+image+to:%5Cn/public/${(selectedProject as any).folder || `projects/project-${selectedProject.id}`}/slide-${currentSlide + 1}.${(selectedProject as any).imageExt || 'png'}`;
-                        }}
-                      />
+                      >
+                        <Image
+                          src={slideSrc(selectedProject, currentSlide + 1)}
+                          alt={`${selectedProject.title} - Slide ${currentSlide + 1}`}
+                          fill
+                          sizes="(max-width: 768px) 90vw, 60vw"
+                          className="object-contain drop-shadow-2xl"
+                          loading="lazy"
+                          onError={(e) => {
+                            const isMobileError = selectedProject.mockupType === 'mobile' || (selectedProject.id === 1 && currentSlide === 10);
+                            e.currentTarget.src = `https://placehold.co/${isMobileError ? '400x800' : '800x500'}/e2e8f0/64748b?text=Please+add+image`;
+                          }}
+                        />
+                      </div>
                     </motion.div>
                   </AnimatePresence>
 
